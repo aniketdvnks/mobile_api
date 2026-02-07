@@ -24,7 +24,7 @@ def login(usr, pwd):
         login_manager.authenticate(user=usr, pwd=pwd)
         login_manager.post_login()
         api_generate = custom_generate_keys(frappe.session.user)
-        # user = frappe.get_doc('User', frappe.session.user)
+        user = frappe.get_doc('User', frappe.session.user)
         # frappe.error_log("Api Key",api_generate)
         frappe.response["message"] = {
             "success_key":True,
